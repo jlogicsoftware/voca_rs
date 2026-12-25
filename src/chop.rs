@@ -1,7 +1,5 @@
 //! Extracts a character(s) from `subject`.
 
-use stfu8;
-
 #[derive(Clone, Copy, PartialEq)]
 enum PointType {
     Length,
@@ -32,12 +30,12 @@ fn get_subject_length(
         PointType::Length => 0,
         PointType::Position => 1,
     };
-    let is_out_of_bounds = match char_type {
-        CharType::Simple => position > subject_len,
-        CharType::Grapheme => position >= subject_len,
+    let is_out_of_bounds = match (point_type, char_type) {
+        (PointType::Position, _) | (_, CharType::Grapheme) => position >= subject_len,
+        (PointType::Length, CharType::Simple) => position > subject_len,
     };
     if is_out_of_bounds {
-        subject_len - position_substruction
+        subject_len.saturating_sub(position_substruction)
     } else {
         position
     }
@@ -218,6 +216,9 @@ pub fn before_last(subject: &str, search: &str) -> String {
 /// // => "h"
 /// ```
 pub fn char_at(subject: &str, position: usize) -> String {
+    if subject.is_empty() {
+        return "".to_string();
+    }
     let the_position = get_subject_length(subject, position, PointType::Position, CharType::Simple);
     get_chars(subject, the_position, the_position + 1)
 }
@@ -775,17 +776,13 @@ enum MinMaxType {
 }
 
 fn min_max(subject: &str, search_type: MinMaxType) -> String {
-    if subject.is_empty() {
-        return "".to_owned();
-    }
-    let code_points = crate::split::code_points(subject);
-    let min_max = match search_type {
-        MinMaxType::Max => code_points.iter().max(),
-        MinMaxType::Min => code_points.iter().min(),
+    let ch = match search_type {
+        MinMaxType::Max => subject.chars().max(),
+        MinMaxType::Min => subject.chars().min(),
     };
-    match min_max {
+    match ch {
         None => "".to_owned(),
-        Some(x) => stfu8::encode_u16(&[*x]),
+        Some(c) => c.to_string(),
     }
 }
 

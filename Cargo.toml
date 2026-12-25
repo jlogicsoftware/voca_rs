@@ -16,7 +16,6 @@ include = ["Cargo.toml", "src/**/*.rs", "README.md", "LICENSE.md", "THIRD-PARTY-
 
 [dependencies]
 regex = "1.13.2"
-stfu8 = "0.2.7"
 unicode-segmentation = "1.13.3"
 unidecode = "0.3.0"
 
