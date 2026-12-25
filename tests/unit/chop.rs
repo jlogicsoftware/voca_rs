@@ -99,9 +99,11 @@ fn _before_last() {
 #[test]
 fn char_at() {
     assert_eq!(voca_rs::chop::char_at("", 0), "");
+    assert_eq!(voca_rs::chop::char_at("", 1), "");
     assert_eq!(voca_rs::chop::char_at("rain", 0), "r");
     assert_eq!(voca_rs::chop::char_at("rain", 2), "i");
     assert_eq!(voca_rs::chop::char_at("rain", 3), "n");
+    assert_eq!(voca_rs::chop::char_at("rain", 4), "n");
     assert_eq!(voca_rs::chop::char_at("rain", 40), "n");
     assert_eq!(voca_rs::chop::char_at("b\u{0142}\u{0105}d", 2), "ą");
     assert_eq!(
@@ -427,6 +429,9 @@ fn max() {
     assert_eq!(voca_rs::chop::max("b\u{0142}\u{0105}d"), "ł");
     assert_eq!(voca_rs::chop::max("über das Floß."), "ü");
     assert_eq!(voca_rs::chop::max("a̐éö̲"), "\u{332}");
+    assert_eq!(voca_rs::chop::max(r#"a\b"#), "b");
+    assert_eq!(voca_rs::chop::max(r#"\"#), r#"\"#);
+    assert_eq!(voca_rs::chop::max("a🦀b"), "🦀");
 }
 #[test]
 fn _max() {
@@ -441,6 +446,8 @@ fn min() {
     assert_eq!(voca_rs::chop::min("b\u{0142}\u{0105}d"), "b");
     assert_eq!(voca_rs::chop::min("Über das Floß."), " ");
     assert_eq!(voca_rs::chop::min("a̐éö̲"), "a");
+    assert_eq!(voca_rs::chop::min(r#"a\b"#), r#"\"#);
+    assert_eq!(voca_rs::chop::min(r##"!"#$%&'()*+,-./:;<=>?@[\]^_`{|}~"##), "!");
 }
 #[test]
 fn _min() {

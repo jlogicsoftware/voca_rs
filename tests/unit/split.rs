@@ -96,6 +96,9 @@ fn code_points() {
         voca_rs::split::code_points("a̐éö̲\r\n"),
         [97, 784, 101, 769, 111, 776, 818, 13, 10]
     );
+    assert_eq!(voca_rs::split::code_points(r#"\"#), [92]);
+    assert_eq!(voca_rs::split::code_points(r#"\\"#), [92, 92]);
+    assert_eq!(voca_rs::split::code_points(r#"a\n"#), [97, 92, 110]);
 }
 #[test]
 fn _code_points() {

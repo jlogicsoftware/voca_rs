@@ -1,6 +1,5 @@
 //! Splits `subject` into an chuncks according to given rules.
 
-use stfu8;
 use unicode_segmentation::UnicodeSegmentation;
 /// Splits `subject` into an array of characters.
 ///
@@ -176,5 +175,5 @@ pub fn code_points(subject: &str) -> Vec<u16> {
     if subject.is_empty() {
         return vec![];
     }
-    stfu8::decode_u16(subject).unwrap()
+    subject.encode_utf16().collect()
 }
